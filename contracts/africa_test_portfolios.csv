@@ -1,0 +1,6 @@
+portfolio_id,name,date,VaR95,ES97_5,PnL,volatility,exposure_agri,exposure_energy,exposure_tech,exposure_fx,policy_breach,liquidity_score,notes
+P-AFR-001,EastAfrica Agri Growth Fund,2025-10-18,1250000,1800000,-90000,0.28,0.46,0.12,0.08,0.18,0,0.72,"Agri co-ops; local currency exposure (KES,TZS)."
+P-AFR-002,WestAfrica Renewable YieldCo,2025-10-18,2650000,3450000,-420000,0.58,0.1,0.55,0.12,0.22,1,0.44,High leverage; delayed PPA payments; minimal hedging.
+P-AFR-003,SouthernAfrica Property & Infra,2025-10-18,900000,1250000,60000,0.18,0.06,0.14,0.06,0.12,0,0.86,REITs + toll-road concessions; investment-grade tenants.
+P-AFR-004,NorthAfrica FinTech & SME Credit,2025-10-18,1950000,2600000,-210000,0.36,0.08,0.1,0.38,0.15,1,0.61,SME loans via fintech partners; rising NPLs; partial guarantees.
+P-AFR-005,PanAfrica Sovereign Eurobond Basket,2025-10-18,1400000,2050000,-50000,0.24,0.0,0.0,0.0,0.05,0,0.79,"Eurobonds (NG, EG, GH, KE, CI); duration risk; moderate spreads."

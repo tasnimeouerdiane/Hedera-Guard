@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HederaGuard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+<link rel="stylesheet" href="{% static 'agent_app/css/style.css' %}">
+</head>
+<body class="min-h-screen bg-black text-gray-100">
+
+
+<!-- Nav -->
+<nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50 px-6 py-4 border-b border-gray-800">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+      HederaGuard
+    </h1>
+    <div class="text-sm text-gray-400">
+      Hedera Topic:
+      <span class="font-semibold text-purple-300">{{ TOPIC_ID }}</span>
+    </div>
+  </div>
+</nav>
+
+<!-- BG blobs -->
+<div class="blob w-64 h-64 bg-purple-500"></div>
+<div class="blob w-96 h-96 bg-pink-500"></div>
+<div class="blob w-80 h-80 bg-blue-500"></div>
+
+<!-- Main -->
+<main class="container mx-auto px-4 py-28 relative z-10 max-w-3xl">
+  <h1 class="text-4xl font-bold text-center mb-3 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-green-500">
+    Upload a Solidity Contract for Audit
+  </h1>
+  <p class="text-center text-gray-300 mb-10">
+    Your file is analyzed with Groq, and the audit report is published on Hedera (testnet) for verifiable transparency.
+  </p>
+
+  {% if messages %}
+    <div class="space-y-2 mb-6">
+      {% for m in messages %}
+        <div class="rounded-xl border px-4 py-3
+            {% if m.tags == 'error' %}border-red-700/50 bg-red-900/20 text-red-200
+            {% elif m.tags == 'success' %}border-green-700/50 bg-green-900/20 text-green-200
+            {% else %}border-gray-700 bg-gray-900/40{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form action="{% url 'audit_upload' %}" method="post" enctype="multipart/form-data"
+        class="bg-black/60 border border-gray-800 rounded-2xl p-6 space-y-5">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Contract (.sol)</label>
+      <input type="file" name="contract" accept=".sol"
+             class="w-full file:mr-4 file:py-2 file:px-4 file:rounded-lg
+                    file:border-0 file:bg-purple-600 file:text-white
+                    hover:file:bg-purple-700 text-gray-200 bg-gray-900/60 border border-gray-700 rounded-lg p-2" required>
+      <p class="text-xs text-gray-500 mt-1">Max ~200 KB. Example: <code>DemoContract.sol</code></p>
+    </div>
+
+    <div>
+      <label class="block text-sm text-gray-400 mb-1">Override Contract Name (optional)</label>
+      <input type="text" name="name" placeholder="MyVault"
+             class="w-full rounded-lg bg-gray-900/60 border border-gray-700 p-2 text-gray-200 placeholder-gray-500">
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+      <div class="bg-gray-900/50 rounded-xl p-4 border border-gray-800">
+        <div class="text-gray-400">Network</div>
+        <div class="font-semibold">{{ NETWORK|default:"testnet" }}</div>
+      </div>
+      <div class="bg-gray-900/50 rounded-xl p-4 border border-gray-800">
+        <div class="text-gray-400">Topic ID</div>
+        <div class="font-semibold">{{ TOPIC_ID }}</div>
+      </div>
+    </div>
+
+    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 transition rounded-xl py-3 font-bold">
+      Analyze & Publish
+    </button>
+
+    <div id="busy" class="hidden text-center text-gray-300">
+      <div class="mt-4 animate-pulse">Auditing with Groq and publishing to Hedera…</div>
+    </div>
+  </form>
+
+  <!-- Optional: link to history page -->
+  <div class="text-center mt-8">
+    <a href="{% url 'audit_history' %}"
+       class="text-sm text-purple-300 hover:text-purple-200 underline">View on-chain audit history</a>
+  </div>
+</main>
+
+<footer class="mt-20 py-8 bg-black/80 border-t border-gray-800 relative z-10">
+  <div class="container mx-auto px-4 text-center text-gray-400">
+    Built by <span class="font-medium text-purple-400">Exovian</span>
+  </div>
+</footer>
+
+<script>
+  // small UX: show “busy” after submit
+  const form = document.querySelector('form');
+  const busy = document.getElementById('busy');
+  form?.addEventListener('submit', () => busy.classList.remove('hidden'));
+</script>
+<script src="{% static 'agent_app/js/main.js' %}"></script>
+</body>
+</html>

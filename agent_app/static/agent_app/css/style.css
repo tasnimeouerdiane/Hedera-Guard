@@ -1,0 +1,169 @@
+/* ==========================
+   Variables & Fonts
+========================== */
+:root {
+    --bg-dark: #090e1a;
+    --card-bg: rgba(18, 24, 35, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --gradient-primary: linear-gradient(45deg, #6e45e2, #88d3ce);
+    --blob-opacity: 0.3;
+    --badge-font-size: 0.7rem;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+/* ==========================
+   Global Styles
+========================== */
+body {
+    font-family: 'Inter', 'Poppins', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(30,41,59,0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(99,102,241,0.1) 0%, transparent 20%);
+    color: white;
+    overflow-x: hidden;
+    margin: 0;
+        overflow-x: hidden;
+
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+#output, code, pre {
+    font-family: 'Fira Code', monospace;
+}
+
+/* ==========================
+   Blobs
+========================== */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+
+/* ==========================
+   Cards
+========================== */
+.card {
+    position: relative;
+    z-index: 1;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(168,85,247,0.1));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card:hover {
+    transform: scale(1.05) rotateY(5deg) rotateX(5deg);
+    box-shadow: 0 20px 50px rgba(99,102,241,0.3);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-blob {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    filter: blur(20px);
+    z-index: -1;
+    opacity: 0.1;
+    transition: all 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+
+.card:hover .card-blob {
+    transform: scale(1.5);
+    opacity: 0.3;
+}
+
+/* ==========================
+   Badges
+========================== */
+.badge {
+    background: var(--gradient-primary);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: var(--badge-font-size);
+    font-weight: bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+}
+
+/* ==========================
+   Animations
+========================== */
+.animate-gradient {
+    background-size: 300% 300%;
+    animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.animate-pulse {
+    animation: pulse 1s infinite;
+}
+
+/* ==========================
+   Buttons
+========================== */
+button, input[type=range], input[type=text], input[type=number] {
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.back-btn {
+    background: var(--gradient-primary);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(110,69,226,0.5);
+}
+
+/* ==========================
+   Containers
+========================== */
+.card-container {
+    transition: all 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+}

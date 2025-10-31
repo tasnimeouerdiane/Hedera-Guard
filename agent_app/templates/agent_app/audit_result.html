@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audit Result – HederaGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+  <link rel="stylesheet" href="{% static 'agent_app/css/style.css' %}">
+</head>
+<body class="min-h-screen bg-black text-gray-100">
+
+<nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50 px-6 py-4 border-b border-gray-800">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
+      HederaGuard
+    </h1>
+    <a href="{% url 'audit_upload' %}" class="text-sm text-purple-300 hover:text-purple-200 underline">
+      New Audit
+    </a>
+  </div>
+</nav>
+
+<div class="blob w-64 h-64 bg-purple-500"></div>
+<div class="blob w-96 h-96 bg-pink-500"></div>
+<div class="blob w-80 h-80 bg-blue-500"></div>
+
+<main class="container mx-auto px-4 py-28 relative z-10 max-w-5xl">
+  <h1 class="text-4xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-green-500">
+    Audit Result
+  </h1>
+
+  {% if report %}
+  <!-- Header -->
+  <section class="grid md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-gray-900/50 rounded-2xl p-5 border border-gray-800">
+      <div class="text-gray-400 text-sm mb-1">Contract</div>
+      <div class="text-xl font-semibold">{{ report.contract }}</div>
+      <div class="text-xs text-gray-500 mt-1">Model: {{ report.model }}</div>
+      <div class="text-xs text-gray-500">Version: {{ report.version }}</div>
+    </div>
+
+    <div class="bg-gray-900/50 rounded-2xl p-5 border border-gray-800">
+      <div class="text-gray-400 text-sm mb-1">Risk Score</div>
+      <div class="text-3xl font-bold {% if report.risk_score >= 70 %}text-red-400{% elif report.risk_score >= 40 %}text-yellow-300{% else %}text-green-400{% endif %}">
+        {{ report.risk_score }}/100
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+        Safe? <span class="font-semibold {% if report.safe %}text-green-400{% else %}text-red-400{% endif %}">
+          {{ report.safe|yesno:"Yes,No" }}
+        </span>
+      </div>
+    </div>
+
+    <div class="bg-gray-900/50 rounded-2xl p-5 border border-gray-800">
+      <div class="text-gray-400 text-sm mb-1">On-chain</div>
+      <div class="text-sm">
+        Topic: <span class="font-mono">{{ TOPIC_ID }}</span>
+      </div>
+      {% if hashscan_url %}
+        <a href="{{ hashscan_url }}" target="_blank"
+           class="inline-block mt-2 text-purple-300 hover:text-purple-200 underline text-sm">
+          View on HashScan
+        </a>
+      {% endif %}
+      {% if report.content_hash %}
+        <div class="text-xs text-gray-500 mt-2">File hash: {{ report.content_hash }}</div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Findings -->
+  <section class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800 mb-8">
+    <h2 class="text-2xl font-semibold mb-4">Findings</h2>
+
+    {% if report.findings %}
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="text-gray-400">
+            <tr class="text-left border-b border-gray-800">
+              <th class="py-2 pr-4">ID</th>
+              <th class="py-2 pr-4">Severity</th>
+              <th class="py-2 pr-4">Line</th>
+              <th class="py-2">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for f in report.findings %}
+            <tr class="border-b border-gray-800/70">
+              <td class="py-2 pr-4 font-mono">{{ f.id|default:"-" }}</td>
+              <td class="py-2 pr-4">
+                <span class="px-2 py-1 rounded-md text-xs
+                    {% if f.severity == 'CRITICAL' %}bg-red-800/40 text-red-300
+                    {% elif f.severity == 'HIGH' %}bg-red-700/30 text-red-300
+                    {% elif f.severity == 'MEDIUM' %}bg-yellow-700/30 text-yellow-200
+                    {% elif f.severity == 'LOW' %}bg-green-700/20 text-green-200
+                    {% else %}bg-gray-700/40 text-gray-200{% endif %}">
+                  {{ f.severity|default:"-" }}
+                </span>
+              </td>
+              <td class="py-2 pr-4">{{ f.line|default:"-" }}</td>
+              <td class="py-2">{{ f.desc|default:"(no description)" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-gray-400">No findings were reported.</p>
+    {% endif %}
+  </section>
+
+  <!-- Recommendation -->
+  <section class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800">
+    <h2 class="text-2xl font-semibold mb-3">Recommendation</h2>
+    <p class="text-gray-200 leading-relaxed">{{ report.recommendation }}</p>
+  </section>
+
+  {% else %}
+    <div class="text-center text-gray-400">
+      No report to display. Please upload a contract first.
+    </div>
+  {% endif %}
+
+  <div class="text-center mt-10">
+    <a href="{% url 'audit_history' %}"
+       class="text-sm text-purple-300 hover:text-purple-200 underline">Browse on-chain audit history</a>
+  </div>
+</main>
+
+<footer class="mt-20 py-8 bg-black/80 border-t border-gray-800 relative z-10">
+  <div class="container mx-auto px-4 text-center text-gray-400">
+    Built by <span class="font-medium text-purple-400">Exovian</span>
+  </div>
+</footer>
+
+<script src="{% static 'agent_app/js/main.js' %}"></script>
+</body>
+</html>

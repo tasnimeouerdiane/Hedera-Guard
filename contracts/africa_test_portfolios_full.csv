@@ -1,0 +1,7 @@
+portfolio_id,name,date,VaR95,ES97_5,PnL,volatility,exposure_agri,exposure_energy,exposure_tech,exposure_fx,policy_breach,liquidity_score,notes,expected_label
+P-AFR-011,Maghreb Infrastructure Income,2025-10-20,850000,1200000,75000,0.16,0.08,0.18,0.06,0.1,0,0.88,PPP toll roads and utilities; investment-grade counterparties; moderate duration,LOW
+P-AFR-012,Sahel SME Credit Warehouse,2025-10-20,1750000,2400000,-120000,0.33,0.22,0.12,0.1,0.16,0,0.66,Granular SME loans with partial guarantees; moderate arrears; rolling hedges,MEDIUM
+P-AFR-013,Lusophone Digital Ventures,2025-10-20,2350000,3150000,-260000,0.46,0.03,0.09,0.58,0.22,1,0.55,High concentration in growth-stage fintech; FX exposure to AOA/MZN; thin cash runway,HIGH
+P-AFR-014,Nile Delta Food Security Fund,2025-10-20,1200000,1800000,30000,0.23,0.52,0.08,0.05,0.14,0,0.79,Warehouse receipts + crop insurance; diversified staples; low leverage,MEDIUM
+P-AFR-015,Great Lakes Mining Royalty,2025-10-20,3200000,4350000,-480000,0.62,0.0,0.15,0.07,0.3,1,0.41,Royalty streams tied to cobalt/nickel; price volatility; weak hedging; payment delays,HIGH
+P-AFR-016,PanAfrica Eurobond Ladder,2025-10-20,1050000,1500000,-20000,0.2,0.0,0.0,0.0,0.06,0,0.84,Staggered maturities across NG/EG/GH/KE; duration-managed; USD-denominated,LOW

@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HederaGuard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+<link rel="stylesheet" href="{% static 'agent_app/css/style.css' %}">
+</head>
+<body class="min-h-screen bg-black text-gray-100">
+
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50 px-6 py-4 border-b border-gray-800">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 animate-gradient">
+      HederaGuard
+    </h1>
+  </div>
+</nav>
+
+<body class="min-h-screen bg-black text-gray-100">
+
+ 
+  <!-- Simple blobs (same style approach as audit result) -->
+  <div class="blob w-64 h-64 bg-purple-500"></div>
+  <div class="blob w-96 h-96 bg-pink-500"></div>
+  <div class="blob w-80 h-80 bg-blue-500"></div>
+
+  <!-- Main (spacing & widths aligned to audit result) -->
+  <main class="container mx-auto px-4 py-28 relative z-10">
+    <header class="text-center mb-10">
+      <h2 class="text-4xl md:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-green-600">
+        Portfolio Analysis & Reports
+      </h2>
+      <p class="text-gray-300 mt-3 max-w-2xl mx-auto">
+        Upload your portfolio to receive detailed analysis, risk evaluation, and performance reports.
+      </p>
+    </header>
+
+    <!-- Two-column layout (cards styled like audit sections) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+
+      <!-- Left: Upload Form -->
+      <section class="bg-gray-900/50 rounded-2xl p-8 border border-gray-800">
+        <h3 class="text-2xl font-bold mb-6">Upload Portfolio</h3>
+        <form method="POST" enctype="multipart/form-data" class="space-y-4">
+          {% csrf_token %}
+          <label for="portfolio_file" class="block text-gray-300 font-semibold">Upload CSV / Excel</label>
+          <input
+            type="file"
+            name="file"
+            id="portfolio_file"
+            class="w-full rounded-xl bg-gray-900/60 border border-gray-700 p-3 text-gray-200 focus:outline-none focus:ring-2 focus:ring-purple-500"/>
+          <button
+            type="submit"
+            class="w-full bg-green-600 hover:bg-green-700 transition rounded-xl py-3 font-bold">
+            Analyze Portfolio
+          </button>
+        </form>
+      </section>
+
+      <!-- Right: Analysis Output -->
+      <aside class="space-y-6">
+
+        <!-- Phase 1 — Assessment -->
+        <section class="bg-gray-900/50 rounded-2xl p-8 border border-gray-800">
+          <header class="mb-4">
+            <h4 class="text-xl font-semibold">Phase 1 — Assessment</h4>
+            <p class="text-sm text-gray-400">Diversification, risk, sensitivity & inefficiencies</p>
+          </header>
+          <ul class="list-disc list-inside space-y-1">
+            {% if analysis.assessment %}
+              {% for key, value in analysis.assessment.items %}
+                <li><strong class="capitalize">{{ key|escape }}</strong>: {{ value|default:"N/A"|escape }}</li>
+              {% empty %}
+                <li class="text-gray-400">No assessment items found.</li>
+              {% endfor %}
+            {% else %}
+              <li class="text-gray-400">No assessment data.</li>
+            {% endif %}
+          </ul>
+        </section>
+
+        <!-- Phase 2 — Insights -->
+        <section class="bg-gray-900/50 rounded-2xl p-8 border border-gray-800">
+          <header class="mb-4">
+            <h4 class="text-xl font-semibold">Phase 2 — Insights</h4>
+            <p class="text-sm text-gray-400">Key metrics, diversification & optimization strategies</p>
+          </header>
+
+          <!-- Key Metrics -->
+          <div class="mb-4">
+            <h5 class="font-medium mb-2">Key Metrics</h5>
+            <ul class="list-disc list-inside space-y-1">
+              {% if analysis.insights and analysis.insights.key_metrics %}
+                {% for key, value in analysis.insights.key_metrics.items %}
+                  <li><strong class="capitalize">{{ key|escape }}</strong>: {{ value|default:"N/A"|escape }}</li>
+                {% empty %}
+                  <li class="text-gray-400">No key metrics available.</li>
+                {% endfor %}
+              {% else %}
+                <li class="text-gray-400">No key metrics.</li>
+              {% endif %}
+            </ul>
+          </div>
+
+          <!-- Diversification -->
+          <div class="mb-4">
+            <h5 class="font-medium mb-2">Diversification</h5>
+            <p class="text-gray-200">
+              {{ analysis.insights.diversification|default:"N/A"|escape }}
+            </p>
+          </div>
+
+          <!-- Optimization Strategies -->
+          <div>
+            <h5 class="font-medium mb-2">Optimization Strategies</h5>
+            <ul class="list-disc list-inside space-y-1">
+              {% if analysis.insights and analysis.insights.optimization_strategies %}
+                {% for strat in analysis.insights.optimization_strategies %}
+                  <li>{{ strat|default:"N/A"|escape }}</li>
+                {% empty %}
+                  <li class="text-gray-400">No strategies suggested.</li>
+                {% endfor %}
+              {% else %}
+                <li class="text-gray-400">No optimization strategies.</li>
+              {% endif %}
+            </ul>
+          </div>
+        </section>
+
+        <!-- Phase 3 — Security & Resilience -->
+        <section class="bg-gray-900/50 rounded-2xl p-8 border border-gray-800">
+          <header class="mb-4">
+            <h4 class="text-xl font-semibold">Phase 3 — Security &amp; Resilience</h4>
+            <p class="text-sm text-gray-400">Vulnerabilities & actionable guidance</p>
+          </header>
+
+          <!-- Vulnerabilities -->
+          <div class="mb-4">
+            <h5 class="font-medium mb-2">Vulnerabilities</h5>
+            <ul class="list-disc list-inside space-y-1">
+              {% if analysis.security and analysis.security.vulnerabilities %}
+                {% for vuln in analysis.security.vulnerabilities %}
+                  <li>{{ vuln|default:"N/A"|escape }}</li>
+                {% empty %}
+                  <li class="text-gray-400">No vulnerabilities listed.</li>
+                {% endfor %}
+              {% else %}
+                <li class="text-gray-400">No vulnerabilities provided.</li>
+              {% endif %}
+            </ul>
+          </div>
+
+          <!-- Guidance -->
+          <div>
+            <h5 class="font-medium mb-2">Guidance</h5>
+            <ul class="list-disc list-inside space-y-1">
+              {% if analysis.security and analysis.security.security_guidance %}
+                {% for g in analysis.security.security_guidance %}
+                  <li>{{ g|default:"N/A"|escape }}</li>
+                {% empty %}
+                  <li class="text-gray-400">No guidance available.</li>
+                {% endfor %}
+              {% else %}
+                <li class="text-gray-400">No security guidance.</li>
+              {% endif %}
+            </ul>
+          </div>
+        </section>
+
+        <!-- Overall Risk -->
+        <section class="bg-gray-900/50 rounded-2xl p-6 border border-gray-800">
+          <p class="text-sm uppercase tracking-wide text-gray-400">Overall Risk</p>
+          <p class="text-2xl font-bold mt-1">
+            {{ analysis.overall_risk|default:"UNKNOWN"|escape }}
+          </p>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer (same vibe as audit result) -->
+  <footer class="mt-20 py-8 bg-black/80 border-t border-gray-800 relative z-10">
+    <div class="container mx-auto px-4 text-center text-gray-400">
+      Built by <span class="font-medium text-purple-400">Exovian</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'agent_app/js/main.js' %}"></script>
+</body>
+</html>

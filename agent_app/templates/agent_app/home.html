@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HederaGuard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+<link rel="stylesheet" href="{% static 'agent_app/css/style.css' %}">
+</head>
+<body class="min-h-screen bg-black text-gray-100">
+
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50 px-6 py-4 border-b border-gray-800">
+  <div class="container mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 animate-gradient">
+      HederaGuard
+    </h1>
+  </div>
+</nav>
+
+<!-- Background Blobs -->
+<div class="blob w-64 h-64 bg-purple-500"></div>
+<div class="blob w-96 h-96 bg-pink-500"></div>
+<div class="blob w-80 h-80 bg-blue-500"></div>
+
+<!-- Main Content -->
+<div class="container mx-auto px-4 py-24 relative z-10">
+  <h1 class="text-5xl font-bold text-center mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-green-600 animate-gradient">
+    AI-Powered Contract & Portfolio Intelligence
+  </h1>
+  <p class="text-xl text-center text-gray-300 mb-16 max-w-3xl mx-auto">
+    HederaGuard unites <span class="text-purple-400 font-semibold">AI-driven portfolio analytics</span> with <span class="text-green-400 font-semibold">smart contract security auditing</span>, ensuring smarter financial and blockchain decisions — verified on the <span class="text-pink-400 font-semibold">Hedera Hashgraph</span> network.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 card-container">
+
+    <!-- Portfolio Analysis & Report Card -->
+    <a href="{% url 'portfolio_upload' %}" class="card p-6 relative overflow-hidden">
+      <div class="card-blob -bottom-20 -right-20 bg-purple-300 w-40 h-40"></div>
+      <div class="flex justify-between items-start mb-4">
+        <div class="text-4xl">💰</div>
+        <div class="flex gap-2"><span class="badge px-3 py-1 rounded-full font-mono">Agentic</span><span class="badge px-3 py-1 rounded-full font-mono">REPORT</span></div>
+      </div>
+      <h3 class="text-xl font-bold mb-2 font-mono tracking-tight">Portfolio Analysis</h3>
+      <p class="text-gray-300 text-sm leading-relaxed">
+        Analyze your investment portfolio with AI insights. Evaluate diversification, risk, and performance metrics to enhance decision-making confidence.
+      </p>
+    </a>
+
+    <!-- Smart Contract Audit Card -->
+    <a href="{% url 'audit_upload' %}" class="card p-6 relative overflow-hidden">
+      <div class="card-blob -top-20 -left-20 bg-pink-500/60 w-40 h-40"></div>
+      <div class="flex justify-between items-start mb-4">
+        <div class="text-4xl">🧠</div>
+        <div class="flex gap-2"><span class="badge px-3 py-1 rounded-full font-mono">AI</span><span class="badge px-3 py-1 rounded-full font-mono">AUDIT</span></div>
+      </div>
+      <h3 class="text-xl font-bold mb-2 font-mono tracking-tight">Smart Contract Audit</h3>
+      <p class="text-gray-300 text-sm leading-relaxed">
+        Upload Solidity (.sol) contracts to automatically detect vulnerabilities, compute a risk score, and receive a full JSON audit report with AI explanations.
+      </p>
+    </a>
+
+    <!-- Blockchain Transparency & History Card -->
+    <a href="{% url 'audit_history' %}" class="card p-6 relative overflow-hidden">
+      <div class="card-blob -bottom-10 -left-10 bg-emerald-500/40 w-40 h-40"></div>
+      <div class="flex justify-between items-start mb-4">
+        <div class="text-4xl">🔗</div>
+        <div class="flex gap-2"><span class="badge px-3 py-1 rounded-full font-mono">HEDERA</span><span class="badge px-3 py-1 rounded-full font-mono">ON-CHAIN</span></div>
+      </div>
+      <h3 class="text-xl font-bold mb-2 font-mono tracking-tight">Audit Transparency</h3>
+      <p class="text-gray-300 text-sm leading-relaxed">
+        Each AI audit is published to the Hedera Hashgraph Consensus Service for immutable proof. Browse verified audit logs directly from the blockchain.
+      </p>
+    </a>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="mt-24 py-8 bg-black/80 border-t border-gray-900 relative z-10">
+  <div class="container mx-auto px-4 text-center">
+    <p class="text-gray-400">
+      Built with ⚡ AI & Hedera by <span class="font-medium text-purple-400">Exovian</span>  bridging trust between code and capital.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+<script src="{% static 'agent_app/js/main.js' %}"></script>
+</body>
+</html>
